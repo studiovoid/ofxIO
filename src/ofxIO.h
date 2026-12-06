@@ -10,7 +10,11 @@
 
 #include <deque>
 #include "ofConstants.h"
+#if __has_include(<nlohmann/json.hpp>)
+#include <nlohmann/json.hpp>
+#else
 #include "json.hpp"
+#endif
 #include "Poco/FileStream.h"
 #include "ofx/DirectoryWatcher.h"
 #include "ofx/RecursiveDirectoryIterator.h"

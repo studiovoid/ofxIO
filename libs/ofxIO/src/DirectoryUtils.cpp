@@ -276,12 +276,14 @@ void DirectoryUtils::listRecursive(const Poco::File& directory,
     }
 }
 
+#if __has_include(<boost/version.hpp>)
 #include <boost/version.hpp>
+#endif
 
 std::filesystem::path DirectoryUtils::makeRelativeTo(const std::filesystem::path& path,
                                                      const std::filesystem::path& base)
 {
-#if BOOST_VERSION >= 106000
+#if !defined(BOOST_VERSION) || BOOST_VERSION >= 106000
     return std::filesystem::relative(ofToDataPath(path, true),
                                      ofToDataPath(base, true));
 #else
