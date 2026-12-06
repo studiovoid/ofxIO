@@ -10,8 +10,8 @@
 #include "Poco/Buffer.h"
 #include "Poco/DeflatingStream.h"
 #include "Poco/InflatingStream.h"
-#if __has_include(<zlib.h>)
-#include <zlib.h>
+#if __has_include("Poco/zlib.h")
+#include "Poco/zlib.h"
 #endif
 #include "Poco/Version.h"
 #include "snappy.h"
